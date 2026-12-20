@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.ini
+*.key
+*.crt
+*.pem
+.env

@@ -1,0 +1,7 @@
+FROM python:3.11-slim
+ARG PROXY_COMMIT=cc789242daf4bd0e08675208ae524700d676761e
+RUN pip install --no-cache-dir service-identity \
+    "https://codeload.github.com/privacyidea/privacyidea-ldap-proxy/zip/${PROXY_COMMIT}"
+COPY service-password.py /tmp/service-password.py
+RUN python3 /tmp/service-password.py
+USER 10001:10001
